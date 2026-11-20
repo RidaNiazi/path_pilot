@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "880451361336",
+    "project_id": "pathpilot-8ed84",
+    "storage_bucket": "pathpilot-8ed84.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:880451361336:android:dc2285330f0365439d24cd",
+        "android_client_info": {
+          "package_name": "com.example.path_pilot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRakBalu2dUgJS2qwpZsZmgUGgwqP_Qjk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
