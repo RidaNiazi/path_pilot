@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../theme/app_theme.dart';
 import 'auth_profile_screen.dart';
+import 'home_dashboard_screen.dart';
 
 class MainNavScreen extends StatefulWidget {
   const MainNavScreen({super.key});
@@ -29,12 +30,8 @@ class _MainNavScreenState extends State<MainNavScreen> {
     // Placeholder tabs for Members 2, 3, and 4 to replace with their screens
     final List<Widget> screens = [
       // Tab 0: Screen 3 (Member 2 - Dashboard & Skill Gap)
-      _MemberPlaceholderTab(
-        uid: uid,
-        title: 'Screen 3: Dashboard & Skill-Gap',
-        assignedTo: 'Member 2',
-        icon: Icons.dashboard_rounded,
-      ),
+      const HomeDashboardScreen(),
+
       // Tab 1: Screen 4 (Member 3 - Goal Roadmap)
       _MemberPlaceholderTab(
         uid: uid,
@@ -72,7 +69,8 @@ class _MainNavScreenState extends State<MainNavScreen> {
       body: screens[_selectedIndex],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        onDestinationSelected: (index) =>
+            setState(() => _selectedIndex = index),
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.dashboard_outlined),
