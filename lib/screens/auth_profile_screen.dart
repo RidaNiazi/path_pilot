@@ -112,7 +112,45 @@ class _AuthProfileScreenState extends State<AuthProfileScreen> {
       if (mounted) setState(() => _isLoading = false);
     }
   }
+  Future<void> _resetPassword() async {
+    final email = _emailController.text.trim();
 
+    if (email.isEmpty || !email.contains('@')) {
+      _showError('Please enter your registered email address first.');
+      return;
+    }
+
+    setState(() => _isLoading = true);
+    try {
+      // 1. Send Firebase Auth password reset link to the user's email
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+
+      // 2. Check Firestore database for this email and log the reset timestamp
+      final userQuery = await FirebaseFirestore.instance
+          .collection('users')
+          .where('email', isEqualTo: email)
+          .limit(1)
+          .get();
+
+      if (userQuery.docs.isNotEmpty) {
+        await userQuery.docs.first.reference.update({
+          'lastPasswordResetAt': FieldValue.serverTimestamp(),
+        });
+      }
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Password reset link sent to $email. Check your inbox!'),
+          backgroundColor: AppTheme.secondaryTeal,
+        ),
+      );
+    } on FirebaseAuthException catch (e) {
+      _showError(e.message ?? 'Could not send password reset email.');
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
   Future<void> _saveProfileAndContinue() async {
     final name = _nameController.text.trim();
     final degree = _degreeController.text.trim();
@@ -205,7 +243,16 @@ class _AuthProfileScreenState extends State<AuthProfileScreen> {
             border: OutlineInputBorder(),
           ),
         ),
-        const SizedBox(height: 24),
+        if (_isLogin)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: _isLoading ? null : _resetPassword,
+              child: const Text('Forgot Password?'),
+            ),
+          )
+        else
+          const SizedBox(height: 24),
         FilledButton(
           onPressed: _isLoading ? null : _submitAuth,
           style: FilledButton.styleFrom(
